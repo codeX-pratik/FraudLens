@@ -1,6 +1,6 @@
 # FraudLens — Explainable Credit Card Fraud Detection System
 
-**FraudLens** is a production-style, database-free, full-stack machine learning workbench for credit card fraud detection and risk intelligence. It processes the real **284,807-row** European Credit Card Fraud Detection dataset (`dataset/creditcard.csv`), trains five classical ML models with leakage-free imbalance handling, provides live **SHAP** explanations, monitors input drift (**PSI + exact KS-test**), and pairs a **FastAPI** backend with an editorial light-mode **Next.js** interface.
+**FraudLens** is a production-style, database-free, full-stack machine learning workbench for credit card fraud detection and risk intelligence. It processes the real **284,807-row** [European Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) from Kaggle (`dataset/creditcard.csv`), trains five classical ML models with leakage-free imbalance handling, provides live **SHAP** explanations, monitors input drift (**PSI + exact KS-test**), and pairs a **FastAPI** backend with an editorial light-mode **Next.js** interface.
 
 No static dashboard. No hardcoded ML metrics. No database required.
 
@@ -20,7 +20,6 @@ No static dashboard. No hardcoded ML metrics. No database required.
 - [Testing & Verification](#testing--verification)
 - [Deployment (Render, Vercel, Docker)](#deployment-render-vercel-docker)
 - [Honest Limitations & Caveats](#honest-limitations--caveats)
-- [Documentation](#documentation)
 
 ---
 
@@ -79,7 +78,7 @@ flowchart LR
     L["Local Laptop (24 GB RAM)<br/>creditcard.csv + train_initial.py"] -.->|"offline training &amp; package"| P
 ```
 
-See [docs/architecture.md](docs/architecture.md) for full pipeline diagrams, module responsibilities, calibration vs. SHAP sequence, drift profiling, and scale-out notes.
+The complete serving bundle is designed to fit comfortably inside free-tier cloud memory limits (0.99 MB total).
 
 ---
 
@@ -98,9 +97,6 @@ See [docs/architecture.md](docs/architecture.md) for full pipeline diagrams, mod
 ```text
 FraudLens/
 ├── dataset/                # Place Kaggle creditcard.csv here (gitignored)
-├── docs/
-│   ├── architecture.md     # Deep technical architecture & diagrams
-│   └── interview-story.md  # Pitch, STAR story & technical Q&A playbook
 ├── backend/
 │   ├── app/                # FastAPI routes, Pydantic schemas, AppState
 │   ├── ml/                 # schema, preprocessing, models, trainer, evaluator, explainer, drift, artifacts
@@ -127,9 +123,9 @@ FraudLens/
 
 ### 1. Place the dataset
 Download `creditcard.csv` from Kaggle:
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+- [Credit Card Fraud Detection (mlg-ulb/creditcardfraud)](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-Save it to `dataset/creditcard.csv` (already gitignored).
+Save it to `dataset/creditcard.csv` (already gitignored — 284,807 transactions, 492 fraudulent, 30 input features + `Class`).
 
 ### 2. Set up & train the Backend (offline, staged)
 
@@ -261,10 +257,3 @@ docker compose up --build
 - **SHAP caveat:** SHAP attributes mathematical feature contributions to the model's output; **it does not prove causation.**
 - **Monitoring caveat:** Live accuracy, precision, and recall are **not** continuously monitored because ground-truth fraud labels are unavailable at prediction time.
 - **Ephemeral storage:** On free-tier cloud hosting, filesystems and RAM reset on restart; download batch prediction CSV exports immediately.
-
----
-
-## Documentation
-
-- [System Architecture](docs/architecture.md) — Mermaid diagrams, leakage-free pipeline, SHAP/calibration flow, drift math, and scale-out notes.
-- [Interview Story & Q&A Playbook](docs/interview-story.md) — 30-second pitch, 2-minute STAR story, real numbers cheat sheet, and deep-dive technical Q&A.
