@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f5;
+  --surface: #efefec;
+  --card: #ffffff;
+  --card-foreground: #141413;
+  --foreground: #141413;
+  --muted: #e9e9e4;
+  --muted-foreground: #5f5f57;
+  --border: #dcdcd6;
+  --border-strong: #c6c6be;
+  --primary: #114b3c;
+  --primary-hover: #0d3a2e;
+  --primary-foreground: #ffffff;
+  --legit: #15624a;
+  --legit-soft: #eef5f2;
+  --legit-border: #bfd6cc;
+  --fraud: #b42318;
+  --fraud-soft: #fdf2f1;
+  --fraud-border: #f1c4c0;
+  --warning: #9a6700;
+  --warning-soft: #fdf7eb;
+  --warning-border: #ead2a0;
+  --ring: #114b3c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-legit: var(--legit);
+  --color-fraud: var(--fraud);
+  --color-warning: var(--warning);
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Restrained editorial motion system */
+@keyframes fl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-guide-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.animate-page-enter {
+  animation: fl-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+  animation: fl-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-guide-expand {
+  animation: fl-guide-expand 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-live-dot {
+  animation: fl-live-pulse 2.4s ease-in-out infinite;
+}
+
+.stagger-1 {
+  animation-delay: 50ms;
+}
+.stagger-2 {
+  animation-delay: 110ms;
+}
+.stagger-3 {
+  animation-delay: 170ms;
+}
+.stagger-4 {
+  animation-delay: 230ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-fade-up,
+  .animate-guide-expand,
+  .animate-live-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

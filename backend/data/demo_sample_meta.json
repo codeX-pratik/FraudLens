@@ -1,0 +1,14 @@
+{
+  "source_file": "creditcard.csv",
+  "rows": 2000,
+  "legitimate_count": 1997,
+  "fraud_count": 3,
+  "fraud_rate": 0.0015,
+  "full_dataset_rows": 284807,
+  "full_dataset_fraud_count": 492,
+  "full_dataset_fraud_rate": 0.001727,
+  "synthetic_prior": false,
+  "preview_only": true,
+  "note": "Natural-prevalence stratified preview sample strictly for UI preview when the full dataset is absent. Do not use for full-dataset evaluation.",
+  "random_seed": 42
+}

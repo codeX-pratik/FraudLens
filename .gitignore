@@ -1,0 +1,35 @@
+# Datasets, docs & large artifacts (never commit full dataset or heavy binaries)
+dataset/creditcard.csv
+dataset/*.csv
+!dataset/.gitkeep
+docs/
+backend/artifacts/
+backend/tmp/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
