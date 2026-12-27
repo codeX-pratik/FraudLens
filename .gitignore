@@ -3,7 +3,8 @@ dataset/creditcard.csv
 dataset/*.csv
 !dataset/.gitkeep
 docs/
-backend/artifacts/
+backend/artifacts/*
+!backend/artifacts/production/
 backend/tmp/
 
 # Python

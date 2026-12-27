@@ -1,0 +1,17 @@
+{
+  "model_id": "local_v1_ensembles::xgboost",
+  "production_dir": "D:\\GitHub\\Projects\\FraudLens\\backend\\artifacts\\production",
+  "files": {
+    "pipeline.joblib": 463.73,
+    "base_pipeline.joblib": 121.11,
+    "background_sample.joblib": 11.8,
+    "metadata.json": 1.28,
+    "evaluation.json": 36.45,
+    "shap_global.json": 182.74,
+    "reference_quantiles.json": 6.85,
+    "reference_sample.json": 189.57,
+    "benchmarks.json": 241.16
+  },
+  "total_size_kb": 1254.68,
+  "total_size_mb": 1.225
+}

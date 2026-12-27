@@ -13,7 +13,5 @@ services:
         value: "10"
       - key: MAX_RUNS
         value: "2"
-      - key: MODEL_ARTIFACT_URL
-        sync: false
       - key: PYTHON_VERSION
         value: "3.12"

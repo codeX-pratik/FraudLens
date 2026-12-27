@@ -130,6 +130,11 @@ def _find_model_dir(artifacts_dir: Path, model_id: str) -> Path | None:
         candidate = artifacts_dir / "runs" / run_id / model_key
         if (candidate / "metadata.json").exists():
             return candidate
+        # Fallback to production bundle when runs/ is absent (e.g. Render deployment).
+        prod_dir = artifacts_dir / "production"
+        prod_meta = _read_json(prod_dir / "metadata.json")
+        if prod_meta and prod_meta.get("model_id") == model_id:
+            return prod_dir
         return None
 
     # Fallback: check production bundle first, then newest run containing model_key.
@@ -241,6 +246,16 @@ def get_evaluation_groups(
                 else:
                     groups[gid]["supervised_models"].append(entry)
 
+    # Fallback to compact benchmarks.json inside production bundle (for Render with no runs/).
+    if not groups:
+        bench_path = artifacts_dir / "production" / "benchmarks.json"
+        bench = _read_json(bench_path)
+        if bench and bench.get("group"):
+            g = bench["group"]
+            for entry in g.get("supervised_models", []) + g.get("unsupervised_models", []):
+                entry["is_active"] = entry.get("model_id") == active_model_id
+            groups[g["group_id"]] = g
+
     # Sort supervised models inside each group by Average Precision (AP) descending.
     for g in groups.values():
         g["supervised_models"].sort(
@@ -324,6 +339,17 @@ def package_production_bundle(
     meta = _read_json(dest / "metadata.json", {})
     meta["production_packaged_at"] = datetime.now(timezone.utc).isoformat()
     _atomic_write_json(dest / "metadata.json", meta)
+
+    # Also save JSON-only benchmark comparison for all compatible models (no extra .joblib binaries)
+    # so Landing Page & Model Laboratory stay populated on Render without artifacts/runs/.
+    eval_groups = get_evaluation_groups(artifacts_dir, active_model_id=model_id)
+    selected_group = eval_groups.get("selected_group")
+    if selected_group is not None:
+        bench_path = dest / "benchmarks.json"
+        _atomic_write_json(bench_path, {"group": selected_group})
+        sz = int(bench_path.stat().st_size)
+        copied["benchmarks.json"] = sz
+        total_bytes += sz
 
     report = {
         "model_id": model_id,

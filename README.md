@@ -1,6 +1,6 @@
 # FraudLens — Explainable Credit Card Fraud Detection System
 
-**FraudLens** is a production-style, database-free, full-stack machine learning workbench for credit card fraud detection and risk intelligence. It processes the real **284,807-row** [European Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) from Kaggle (`dataset/creditcard.csv`), trains five classical ML models with leakage-free imbalance handling, provides live **SHAP** explanations, monitors input drift (**PSI + exact KS-test**), and pairs a **FastAPI** backend with an editorial light-mode **Next.js** interface.
+**FraudLens** is a production-style, database-free, full-stack machine learning workbench for credit card fraud detection and risk intelligence. It processes the real **284,807-row** [European Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) from Kaggle (`dataset/creditcard.csv`), trains five classical ML models with leakage-free imbalance handling, provides live **SHAP** explanations, monitors input drift (**PSI + exact KS-test**), and pairs a **FastAPI** backend with an editorial dark-mode **Next.js** interface.
 
 No static dashboard. No hardcoded ML metrics. No database required.
 
@@ -229,13 +229,11 @@ npm run build
 ## Deployment (Render, Vercel, Docker)
 
 ### Backend → Render (`render.yaml`)
-Because `dataset/creditcard.csv` and `backend/artifacts/` are gitignored, deliver the compact **0.99 MB** production bundle explicitly:
+The compact **1.23 MB** production bundle (`backend/artifacts/production/`) — including the calibrated XGBoost model, base SHAP model, global SHAP summary, PSI/KS drift profile, and all 5 model benchmark JSONs (`benchmarks.json`) — is included directly in the repository and copied into the Docker image.
 
-1. Locally run `python backend/scripts/train_initial.py --stage package`.
-2. Zip the contents of `backend/artifacts/production/` into `production_bundle.zip`.
-3. Upload `production_bundle.zip` to a GitHub Release (or object storage) and set **`MODEL_ARTIFACT_URL`** on Render — **or** attach a Render Persistent Disk mounted at `/app/artifacts`.
-4. Set **`CORS_ORIGINS`** to your Vercel production URL (e.g. `https://fraudlens.vercel.app`).
-5. Health check path is `/api/health`.
+1. Go to [render.com](https://render.com) → **New + → Web Service** → connect your GitHub repo (`Runtime: Docker`, `Root Directory: backend`, `Dockerfile Path: ./Dockerfile`, `Health Check Path: /api/health`).
+2. Set **`CORS_ORIGINS`** to your Vercel production URL (e.g. `https://fraudlens.vercel.app`).
+3. Deploy — **no zip, no GitHub Release, and no `MODEL_ARTIFACT_URL` needed.** *(If you retrain later, run `python backend/scripts/train_initial.py --stage package` and commit `backend/artifacts/production/`.)*
 
 ### Frontend → Vercel (`frontend/vercel.json`)
 1. Import the repository with Root Directory set to `frontend`.

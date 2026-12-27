@@ -19,8 +19,9 @@ COPY app ./app
 COPY ml ./ml
 COPY data ./data
 COPY scripts ./scripts
+COPY artifacts/production ./artifacts/production
 
-RUN mkdir -p /app/artifacts/runs /app/artifacts/production /app/artifacts/uploads /app/artifacts/exports
+RUN mkdir -p /app/artifacts/runs /app/artifacts/uploads /app/artifacts/exports
 
 EXPOSE 8000
 
