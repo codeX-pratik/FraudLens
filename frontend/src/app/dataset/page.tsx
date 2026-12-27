@@ -28,6 +28,7 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import { KpiCard, PageGuide, PageHeader, SegmentedTabs } from "@/components/shared";
+import { DARK_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 const PREVIEW_COLS = ["Time", "Amount", "V1", "V2", "V3", "V4", "V10", "V12", "V14", "V17", "Class"];
 
@@ -103,7 +104,7 @@ export default function DatasetExplorerPage() {
       <PageHeader
         eyebrow="02 · Data Audit"
         title="Dataset Explorer"
-        description="Schema-validated CSV ingestion, duplicate & missing-value audit, class imbalance, and interactive correlations."
+        description="Schema-validated CSV ingestion (max 10 MB on cloud demo), duplicate & missing-value audit, class imbalance, and interactive correlations."
         actions={
           <>
             <input ref={fileRef} type="file" accept=".csv" className="hidden" onChange={handleFile} />
@@ -181,11 +182,11 @@ export default function DatasetExplorerPage() {
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={s.amount_histogram} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: "#5f5f57", fontSize: 10 }} interval={3} />
-                    <YAxis tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 12 }} />
-                    <Bar dataKey="count" name="Transactions" fill="#114b3c" radius={[2, 2, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#262d38" vertical={false} />
+                    <XAxis dataKey="label" tick={{ fill: "#94a0b2", fontSize: 10 }} interval={3} />
+                    <YAxis tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                    <Tooltip {...DARK_TOOLTIP_PROPS} />
+                    <Bar dataKey="count" name="Transactions" fill="#10b981" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -219,13 +220,13 @@ export default function DatasetExplorerPage() {
                       layout="vertical"
                       margin={{ top: 4, right: 16, left: 10, bottom: 4 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" horizontal={false} />
-                      <XAxis type="number" tick={{ fill: "#5f5f57", fontSize: 10 }} />
-                      <YAxis type="category" dataKey="feature" width={48} tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 12 }} />
-                      <Bar dataKey="correlation" name="Pearson r" radius={[0, 2, 2, 0]}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" horizontal={false} />
+                      <XAxis type="number" tick={{ fill: "#94a0b2", fontSize: 10 }} />
+                      <YAxis type="category" dataKey="feature" width={48} tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                      <Tooltip {...DARK_TOOLTIP_PROPS} />
+                      <Bar dataKey="correlation" name="Pearson r" radius={[0, 3, 3, 0]}>
                         {filteredCorrs.map((entry, idx) => (
-                          <Cell key={idx} fill={entry.correlation >= 0 ? "#b42318" : "#114b3c"} />
+                          <Cell key={idx} fill={entry.correlation >= 0 ? "#ef4444" : "#10b981"} />
                         ))}
                       </Bar>
                     </BarChart>

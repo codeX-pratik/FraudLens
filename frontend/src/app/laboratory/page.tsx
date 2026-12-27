@@ -29,6 +29,7 @@ import {
   Select,
 } from "@/components/ui/primitives";
 import { PageGuide, PageHeader, SegmentedTabs } from "@/components/shared";
+import { DARK_LINE_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 const ALL_MODELS = [
   { key: "logistic_regression", label: "Logistic Regression" },
@@ -272,11 +273,11 @@ export default function LaboratoryPage() {
                 <CardContent className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={focusedModel.evaluation.pr_curve}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" />
-                      <XAxis dataKey="x" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 11 }} />
-                      <Line type="monotone" dataKey="y" name="Precision" stroke="#114b3c" dot={false} strokeWidth={2} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" />
+                      <XAxis dataKey="x" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <Tooltip {...DARK_LINE_TOOLTIP_PROPS} />
+                      <Line type="monotone" dataKey="y" name="Precision" stroke="#10b981" dot={false} strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -292,11 +293,11 @@ export default function LaboratoryPage() {
                 <CardContent className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={focusedModel.evaluation.roc_curve}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" />
-                      <XAxis dataKey="x" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 11 }} />
-                      <Line type="monotone" dataKey="y" name="TPR" stroke="#9a6700" dot={false} strokeWidth={2} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" />
+                      <XAxis dataKey="x" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <Tooltip {...DARK_LINE_TOOLTIP_PROPS} />
+                      <Line type="monotone" dataKey="y" name="TPR" stroke="#f59e0b" dot={false} strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -315,11 +316,11 @@ export default function LaboratoryPage() {
                 <CardContent className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={focusedModel.evaluation.reliability_curve ?? []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" />
-                      <XAxis dataKey="mean_predicted" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#5f5f57" }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 11 }} />
-                      <Line type="monotone" dataKey="fraction_positive" name="Actual Pos. Rate" stroke="#114b3c" strokeWidth={2} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" />
+                      <XAxis dataKey="mean_predicted" type="number" domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <YAxis domain={[0, 1]} tick={{ fontSize: 10, fill: "#94a0b2" }} />
+                      <Tooltip {...DARK_LINE_TOOLTIP_PROPS} />
+                      <Line type="monotone" dataKey="fraction_positive" name="Actual Pos. Rate" stroke="#10b981" strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -348,7 +349,7 @@ export default function LaboratoryPage() {
                 step={0.005}
                 value={sliderThreshold}
                 onChange={(e) => setSliderThreshold(Number(e.target.value))}
-                className="flex-1 accent-[#114b3c]"
+                className="flex-1 accent-emerald-500"
               />
               <Button
                 variant="outline"

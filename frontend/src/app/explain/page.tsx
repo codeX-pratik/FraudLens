@@ -33,6 +33,7 @@ import {
   Input,
 } from "@/components/ui/primitives";
 import { EmptyState, PageGuide, PageHeader, SegmentedTabs } from "@/components/shared";
+import { DARK_LINE_TOOLTIP_PROPS, DARK_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 export default function ExplainPage() {
   const [tab, setTab] = React.useState<"global" | "local">("global");
@@ -160,11 +161,11 @@ export default function ExplainPage() {
                       layout="vertical"
                       margin={{ top: 4, right: 16, left: 20, bottom: 4 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" horizontal={false} />
-                      <XAxis type="number" tick={{ fill: "#5f5f57", fontSize: 10 }} />
-                      <YAxis type="category" dataKey="feature" width={110} tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 12 }} />
-                      <Bar dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#114b3c" radius={[0, 2, 2, 0]} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" horizontal={false} />
+                      <XAxis type="number" tick={{ fill: "#94a0b2", fontSize: 10 }} />
+                      <YAxis type="category" dataKey="feature" width={110} tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                      <Tooltip {...DARK_TOOLTIP_PROPS} />
+                      <Bar dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#10b981" radius={[0, 3, 3, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -180,8 +181,8 @@ export default function ExplainPage() {
                 <CardContent className="h-96">
                   <ResponsiveContainer width="100%" height="100%">
                     <ScatterChart margin={{ top: 8, right: 16, left: 24, bottom: 8 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" />
-                      <XAxis type="number" dataKey="shap_value" name="SHAP value" tick={{ fill: "#5f5f57", fontSize: 10 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" />
+                      <XAxis type="number" dataKey="shap_value" name="SHAP value" tick={{ fill: "#94a0b2", fontSize: 10 }} />
                       <YAxis
                         type="number"
                         dataKey="yJitter"
@@ -189,23 +190,23 @@ export default function ExplainPage() {
                         ticks={featureRankLabels.map(([r]) => r)}
                         tickFormatter={(val) => featureRankLabels.find(([r]) => r === val)?.[1] ?? ""}
                         width={96}
-                        tick={{ fill: "#5f5f57", fontSize: 11 }}
+                        tick={{ fill: "#94a0b2", fontSize: 11 }}
                       />
                       <ZAxis range={[22, 22]} />
-                      <ReferenceLine x={0} stroke="#76766e" strokeDasharray="4 4" />
-                      <Tooltip cursor={{ strokeDasharray: "3 3" }} contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 11 }} />
+                      <ReferenceLine x={0} stroke="#64748b" strokeDasharray="4 4" />
+                      <Tooltip {...DARK_LINE_TOOLTIP_PROPS} />
                       <Scatter data={beeswarmData} name="Sample point">
                         {beeswarmData.map((pt, i) => (
                           <Cell
                             key={i}
                             fill={
                               pt.normalized_value > 0.65
-                                ? "#b42318"
+                                ? "#ef4444"
                                 : pt.normalized_value < 0.35
-                                  ? "#114b3c"
-                                  : "#9a6700"
+                                  ? "#10b981"
+                                  : "#f59e0b"
                             }
-                            fillOpacity={0.78}
+                            fillOpacity={0.8}
                           />
                         ))}
                       </Scatter>
@@ -321,15 +322,15 @@ export default function ExplainPage() {
                         layout="vertical"
                         margin={{ top: 4, right: 20, left: 24, bottom: 4 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" horizontal={false} />
-                        <XAxis type="number" tick={{ fill: "#5f5f57", fontSize: 10 }} />
-                        <YAxis type="category" dataKey="feature" width={116} tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                        <ReferenceLine x={0} stroke="#76766e" />
-                        <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 12 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#262d38" horizontal={false} />
+                        <XAxis type="number" tick={{ fill: "#94a0b2", fontSize: 10 }} />
+                        <YAxis type="category" dataKey="feature" width={116} tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                        <ReferenceLine x={0} stroke="#64748b" />
+                        <Tooltip {...DARK_TOOLTIP_PROPS} />
                         <Bar
                           dataKey="contribution"
                           name="SHAP contribution"
-                          radius={[2, 2, 2, 2]}
+                          radius={[3, 3, 3, 3]}
                           style={{ cursor: "pointer" }}
                           onClick={(data) => {
                             if (data?.payload) setSelectedDriver(data.payload as ShapContribution);
@@ -338,7 +339,7 @@ export default function ExplainPage() {
                           {filteredContribs.map((entry, idx) => (
                             <Cell
                               key={idx}
-                              fill={entry.contribution >= 0 ? "#b42318" : "#114b3c"}
+                              fill={entry.contribution >= 0 ? "#ef4444" : "#10b981"}
                               fillOpacity={selectedDriver?.feature === entry.feature ? 1 : 0.72}
                             />
                           ))}

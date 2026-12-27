@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import APIRouter, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 
 from app.core.state import get_state
 from app.schemas.common import PredictRequest, PredictResponse
 from ml.drift import compute_drift_report
-from ml.schema import SchemaValidationError, validate_csv_file, validate_dataframe
+from ml.schema import FEATURE_COLUMNS, SchemaValidationError, validate_csv_file, validate_dataframe
 
 router = APIRouter(prefix="/predict", tags=["predict"])
 
@@ -220,6 +220,26 @@ async def predict_batch(file: UploadFile = File(...)):
         ) from exc
     finally:
         tmp_in.unlink(missing_ok=True)
+
+
+@router.get("/batch/sample-csv")
+def download_sample_batch_csv():
+    """Return a compact 60-row unlabeled CSV so visitors can test batch scoring & drift in one click."""
+    state = get_state()
+    src = state.settings.demo_sample_path
+    if not src.exists():
+        raise HTTPException(
+            status_code=404,
+            detail={"error": "Sample preview CSV is not available.", "code": "SAMPLE_NOT_FOUND"},
+        )
+    df = pd.read_csv(src, nrows=60)
+    cols = [c for c in FEATURE_COLUMNS if c in df.columns]
+    csv_bytes = df[cols].to_csv(index=False).encode("utf-8")
+    return StreamingResponse(
+        iter([csv_bytes]),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="fraudlens_sample_batch_60rows.csv"'},
+    )
 
 
 @router.get("/batch/{download_id}/download")

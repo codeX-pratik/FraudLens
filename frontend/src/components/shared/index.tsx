@@ -14,14 +14,14 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border)] pb-4 mb-5">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
       <div>
         {eyebrow ? (
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-1">
+          <div className="text-[11px] font-medium uppercase tracking-[0.1em] text-emerald-400/90 mb-1">
             {eyebrow}
           </div>
         ) : null}
-        <h1 className="font-display text-2xl sm:text-[28px] leading-tight font-normal tracking-[-0.015em] text-[var(--foreground)]">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">
           {title}
         </h1>
         <p className="mt-1 text-xs text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
@@ -50,28 +50,20 @@ export function KpiCard({
 }) {
   const valueColor = {
     neutral: "text-[var(--foreground)]",
-    legit: "text-[var(--legit)]",
-    fraud: "text-[var(--fraud)]",
-    warning: "text-[var(--warning)]",
-  }[tone];
-
-  const topRule = {
-    neutral: "border-t-[var(--border-strong)]",
-    legit: "border-t-[var(--legit)]",
-    fraud: "border-t-[var(--fraud)]",
-    warning: "border-t-[var(--warning)]",
+    legit: "text-emerald-400",
+    fraud: "text-red-400",
+    warning: "text-amber-400",
   }[tone];
 
   return (
     <Card
       className={cn(
-        "p-4 border-t-2 hover:border-[var(--border-strong)] transition-all duration-150",
-        topRule,
+        "p-4 hover:border-[var(--border-strong)] hover:bg-[var(--card-hover)] transition-all duration-150",
         className
       )}
     >
       <div className="flex items-center justify-between text-[var(--muted-foreground)]">
-        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em]">{label}</span>
+        <span className="text-[11px] font-medium">{label}</span>
         {icon}
       </div>
       <div className={cn("mt-2 text-2xl font-semibold tabular-nums tracking-tight", valueColor)}>
@@ -101,6 +93,7 @@ export function RiskBadge({ category }: { category: string }) {
 export { PageGuide } from "./page-guide";
 export { Reveal } from "./reveal";
 export { AnimatedNumber, RiskGauge, SegmentedTabs } from "./interactive";
+export { WelcomeGuideModal } from "./welcome-guide";
 
 export function EmptyState({
   title,
@@ -112,10 +105,10 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-[var(--border-strong)] bg-[var(--surface)]/50 p-10 text-center">
-      <h3 className="font-display text-base text-[var(--foreground)]">{title}</h3>
+    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--surface)]/60 p-10 text-center">
+      <h3 className="text-sm font-semibold text-[var(--foreground)]">{title}</h3>
       <p className="text-xs text-[var(--muted-foreground)] max-w-md leading-relaxed">{description}</p>
-      {action ? <div className="mt-2">{action}</div> : null}
+      {action ? <div className="mt-3">{action}</div> : null}
     </div>
   );
 }

@@ -196,7 +196,7 @@ export default function DetectPage() {
                           onChange={(e) =>
                             form.setValue(s.key, Number(e.target.value), { shouldDirty: true })
                           }
-                          className="w-full accent-[#114b3c] cursor-pointer"
+                          className="w-full accent-emerald-500 cursor-pointer"
                         />
                       </div>
                     );
@@ -218,7 +218,7 @@ export default function DetectPage() {
                   )}
                 </button>
                 {showVFeatures ? (
-                  <div className="grid gap-3 border-t border-[var(--border)] bg-white p-4 sm:grid-cols-4 animate-guide-expand">
+                  <div className="grid gap-3 border-t border-[var(--border)] bg-[var(--card)] p-4 sm:grid-cols-4 animate-guide-expand">
                     {V_FEATURES.map((col) => (
                       <div key={col} className="space-y-1">
                         <Label htmlFor={col} className="text-[11px] text-[var(--muted-foreground)]">

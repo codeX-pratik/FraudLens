@@ -127,6 +127,8 @@ export const api = {
     return `${origin}${downloadPath}`;
   },
 
+  sampleBatchCsvUrl: () => `${API_BASE}/predict/batch/sample-csv`,
+
   explainGlobal: () => request<GlobalShapResponse>("/explain/global"),
 
   explainLocal: (transaction: TransactionFeatures) =>

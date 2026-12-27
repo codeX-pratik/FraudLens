@@ -28,6 +28,7 @@ import {
   CardTitle,
 } from "@/components/ui/primitives";
 import { EmptyState, KpiCard, PageGuide, PageHeader, RiskBadge, RiskGauge, SegmentedTabs } from "@/components/shared";
+import { DARK_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 export default function BatchPredictionPage() {
   const qc = useQueryClient();
@@ -88,9 +89,15 @@ export default function BatchPredictionPage() {
       <PageHeader
         eyebrow="04 · Bulk Scoring"
         title="Batch Prediction"
-        description="Upload a CSV with the canonical 30 features to score in bulk, filter flagged rows, inspect drift, and download results."
+        description="Upload a CSV with the canonical 30 features (max 10 MB on cloud demo) to score in bulk, filter flagged rows, inspect drift, and download results. Don't have a file? Click Sample CSV."
         actions={
           <>
+            <a href={api.sampleBatchCsvUrl()} download="fraudlens_sample_batch_60rows.csv">
+              <Button variant="outline" size="sm">
+                <Download className="h-3.5 w-3.5" />
+                Sample CSV (60 rows)
+              </Button>
+            </a>
             <input ref={fileRef} type="file" accept=".csv" className="hidden" onChange={handleFile} />
             <Button onClick={() => fileRef.current?.click()} disabled={batchMut.isPending} size="sm">
               <UploadCloud className="h-3.5 w-3.5" />
@@ -115,11 +122,20 @@ export default function BatchPredictionPage() {
       {!result ? (
         <EmptyState
           title="No batch file scored yet"
-          description="Upload any CSV containing Time, V1–V28, and Amount (Class is optional). Exports are available immediately and are not permanently stored."
+          description="Upload any CSV containing Time, V1–V28, and Amount (Class is optional; max 10 MB on the cloud demo). Don't have a CSV? Download the 60-row sample CSV first and upload it here. Exports are temporary and should be downloaded immediately."
           action={
-            <Button onClick={() => fileRef.current?.click()} variant="outline" size="sm">
-              Select CSV File
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <a href={api.sampleBatchCsvUrl()} download="fraudlens_sample_batch_60rows.csv">
+                <Button variant="outline" size="sm">
+                  <Download className="h-3.5 w-3.5" />
+                  Download Sample CSV
+                </Button>
+              </a>
+              <Button onClick={() => fileRef.current?.click()} size="sm">
+                <UploadCloud className="h-3.5 w-3.5" />
+                Select CSV File
+              </Button>
+            </div>
           }
         />
       ) : (
@@ -171,20 +187,20 @@ export default function BatchPredictionPage() {
                 <CardContent className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={riskChartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" vertical={false} />
-                      <XAxis dataKey="category" tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                      <YAxis tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#fff", borderColor: "#dcdcd6", fontSize: 12 }} />
-                      <Bar dataKey="count" name="Transactions" radius={[2, 2, 0, 0]}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" vertical={false} />
+                      <XAxis dataKey="category" tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                      <YAxis tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                      <Tooltip {...DARK_TOOLTIP_PROPS} />
+                      <Bar dataKey="count" name="Transactions" radius={[3, 3, 0, 0]}>
                         {riskChartData.map((entry, idx) => (
                           <Cell
                             key={idx}
                             fill={
                               entry.category === "CRITICAL" || entry.category === "SEVERE"
-                                ? "#b42318"
+                                ? "#ef4444"
                                 : entry.category === "LOW" || entry.category === "NORMAL"
-                                  ? "#114b3c"
-                                  : "#9a6700"
+                                  ? "#10b981"
+                                  : "#f59e0b"
                             }
                           />
                         ))}
@@ -239,7 +255,7 @@ export default function BatchPredictionPage() {
               </CardHeader>
               <CardContent className="max-h-96 overflow-auto">
                 <table className="w-full text-left text-xs tabular-nums">
-                  <thead className="sticky top-0 bg-white border-b border-[var(--border)] text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+                  <thead className="sticky top-0 bg-[var(--card)] border-b border-[var(--border)] text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
                     <tr>
                       <th className="py-2 pr-3 font-medium">#</th>
                       <th className="py-2 pr-3 font-medium text-right">Amount ({unit})</th>

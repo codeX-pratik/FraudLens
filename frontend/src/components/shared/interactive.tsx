@@ -42,7 +42,6 @@ export function AnimatedNumber({
 
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / durationMs);
-      // easeOutCubic
       const eased = 1 - Math.pow(1 - p, 3);
       setDisplay(start + diff * eased);
       if (p < 1) {
@@ -69,7 +68,7 @@ export function AnimatedNumber({
 }
 
 /**
- * Crisp editorial segmented toggle control for filtering and metric switching.
+ * Clean dark segmented toggle control.
  */
 export function SegmentedTabs<T extends string>({
   options,
@@ -85,7 +84,7 @@ export function SegmentedTabs<T extends string>({
   return (
     <div
       className={cn(
-        "inline-flex flex-wrap items-center gap-0.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] p-0.5",
+        "inline-flex flex-wrap items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] p-1",
         className
       )}
     >
@@ -97,9 +96,9 @@ export function SegmentedTabs<T extends string>({
             type="button"
             onClick={() => onChange(opt.value)}
             className={cn(
-              "px-2.5 py-1 text-[11px] font-medium rounded-[2px] transition-all duration-150 cursor-pointer",
+              "px-2.5 py-1 text-[11px] font-medium rounded transition-all duration-150 cursor-pointer",
               active
-                ? "bg-white text-[var(--foreground)] shadow-[0_1px_1px_rgba(20,20,19,0.06)] border border-[var(--border)]"
+                ? "bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border-strong)] shadow-sm"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-transparent"
             )}
           >
@@ -115,7 +114,7 @@ export function SegmentedTabs<T extends string>({
 }
 
 /**
- * Horizontal editorial risk ruler showing score vs. risk-tier bands and decision threshold.
+ * High-contrast dark risk ruler showing score vs. risk bands and decision threshold.
  */
 export function RiskGauge({
   score,
@@ -123,7 +122,7 @@ export function RiskGauge({
   lowMax = 0.2,
   mediumMax = 0.5,
   highMax = 0.8,
-  label = "Score position",
+  label = "Risk scale",
 }: {
   score: number;
   threshold?: number;
@@ -137,36 +136,34 @@ export function RiskGauge({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+      <div className="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
         <span>{label}</span>
-        <span>{pct.toFixed(1)}%</span>
+        <span className="font-mono font-semibold text-[var(--foreground)]">{pct.toFixed(1)}%</span>
       </div>
-      <div className="relative h-3 w-full rounded-[2px] overflow-hidden flex border border-[var(--border)]">
-        <div style={{ width: `${lowMax * 100}%` }} className="bg-[#d7eae2]" title={`LOW < ${(lowMax * 100).toFixed(0)}%`} />
-        <div style={{ width: `${(mediumMax - lowMax) * 100}%` }} className="bg-[#f5ebd2]" title={`MEDIUM < ${(mediumMax * 100).toFixed(0)}%`} />
-        <div style={{ width: `${(highMax - mediumMax) * 100}%` }} className="bg-[#f3d8b8]" title={`HIGH < ${(highMax * 100).toFixed(0)}%`} />
-        <div style={{ width: `${(1 - highMax) * 100}%` }} className="bg-[#f2cbc7]" title={`CRITICAL >= ${(highMax * 100).toFixed(0)}%`} />
+      <div className="relative h-3 w-full rounded-full overflow-hidden flex border border-[var(--border)] bg-[var(--surface)]">
+        <div style={{ width: `${lowMax * 100}%` }} className="bg-emerald-500/35" title={`LOW < ${(lowMax * 100).toFixed(0)}%`} />
+        <div style={{ width: `${(mediumMax - lowMax) * 100}%` }} className="bg-amber-400/35" title={`MEDIUM < ${(mediumMax * 100).toFixed(0)}%`} />
+        <div style={{ width: `${(highMax - mediumMax) * 100}%` }} className="bg-orange-500/40" title={`HIGH < ${(highMax * 100).toFixed(0)}%`} />
+        <div style={{ width: `${(1 - highMax) * 100}%` }} className="bg-red-500/45" title={`CRITICAL >= ${(highMax * 100).toFixed(0)}%`} />
 
-        {/* Threshold marker */}
         {thrPct !== null ? (
           <div
             style={{ left: `${thrPct}%` }}
-            title={`Decision threshold: ${thrPct.toFixed(1)}%`}
-            className="absolute top-0 bottom-0 w-[2px] bg-[#141413]/70 -translate-x-1/2 transition-all duration-300"
+            title={`Threshold: ${thrPct.toFixed(1)}%`}
+            className="absolute top-0 bottom-0 w-[2px] bg-white/80 -translate-x-1/2 transition-all duration-300"
           />
         ) : null}
 
-        {/* Active score pin */}
         <div
           style={{ left: `${pct}%` }}
-          className="absolute top-0 bottom-0 w-[4px] bg-[var(--primary)] border border-white -translate-x-1/2 transition-all duration-500 ease-out shadow-sm"
+          className="absolute top-0 bottom-0 w-[6px] rounded-full bg-white -translate-x-1/2 transition-all duration-500 ease-out shadow-[0_0_8px_rgba(255,255,255,0.6)]"
         />
       </div>
       <div className="flex items-center justify-between text-[10px] font-mono text-[var(--muted-foreground)]">
         <span>0%</span>
-        <span>LOW · {(lowMax * 100).toFixed(0)}%</span>
-        <span>MED · {(mediumMax * 100).toFixed(0)}%</span>
-        <span>HIGH · {(highMax * 100).toFixed(0)}%</span>
+        <span>LOW</span>
+        <span>MED</span>
+        <span>HIGH</span>
         <span>100%</span>
       </div>
     </div>

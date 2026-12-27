@@ -38,6 +38,7 @@ import {
   RiskBadge,
   SegmentedTabs,
 } from "@/components/shared";
+import { DARK_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -248,28 +249,21 @@ export default function DashboardPage() {
                   onClick={() => router.push("/laboratory")}
                   style={{ cursor: "pointer" }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                  <YAxis domain={[0, 1]} tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#dcdcd6",
-                      fontSize: 12,
-                      color: "#141413",
-                    }}
-                  />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#262d38" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                  <YAxis domain={[0, 1]} tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                  <Tooltip {...DARK_TOOLTIP_PROPS} />
                   {chartView === "pr" ? (
                     <>
-                      <Bar dataKey="ap" name="Average Precision (AP)" fill="#114b3c" radius={[2, 2, 0, 0]} />
-                      <Bar dataKey="prTrap" name="Trapezoidal PR-AUC" fill="#9a6700" radius={[2, 2, 0, 0]} />
+                      <Bar dataKey="ap" name="Average Precision (AP)" fill="#10b981" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="prTrap" name="Trapezoidal PR-AUC" fill="#f59e0b" radius={[3, 3, 0, 0]} />
                     </>
                   ) : chartView === "roc" ? (
-                    <Bar dataKey="roc" name="ROC-AUC" fill="#475467" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="roc" name="ROC-AUC" fill="#64748b" radius={[3, 3, 0, 0]} />
                   ) : (
                     <>
-                      <Bar dataKey="f1" name="F1 Score" fill="#114b3c" radius={[2, 2, 0, 0]} />
-                      <Bar dataKey="recall" name="Recall" fill="#b42318" radius={[2, 2, 0, 0]} />
+                      <Bar dataKey="f1" name="F1 Score" fill="#10b981" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="recall" name="Recall" fill="#ef4444" radius={[3, 3, 0, 0]} />
                     </>
                   )}
                 </BarChart>
@@ -296,24 +290,17 @@ export default function DashboardPage() {
                   data={summary.time_distribution}
                   margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e5df" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#262d38" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fill: "#5f5f57", fontSize: 10 }}
+                    tick={{ fill: "#94a0b2", fontSize: 10 }}
                     interval={3}
                   />
-                  <YAxis tick={{ fill: "#5f5f57", fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#dcdcd6",
-                      fontSize: 12,
-                      color: "#141413",
-                    }}
-                  />
-                  <Bar dataKey="fraud_count" name="Fraud count" radius={[2, 2, 0, 0]}>
+                  <YAxis tick={{ fill: "#94a0b2", fontSize: 11 }} />
+                  <Tooltip {...DARK_TOOLTIP_PROPS} />
+                  <Bar dataKey="fraud_count" name="Fraud count" radius={[3, 3, 0, 0]}>
                     {summary.time_distribution.map((entry, idx) => (
-                      <Cell key={idx} fill={entry.fraud_count > 25 ? "#b42318" : "#9a6700"} />
+                      <Cell key={idx} fill={entry.fraud_count > 25 ? "#ef4444" : "#f59e0b"} />
                     ))}
                   </Bar>
                 </BarChart>

@@ -25,6 +25,7 @@ import {
   CardTitle,
 } from "@/components/ui/primitives";
 import { KpiCard, PageGuide, PageHeader, RiskBadge, SegmentedTabs } from "@/components/shared";
+import { DARK_TOOLTIP_PROPS } from "@/components/shared/chart-theme";
 
 export default function MonitoringPage() {
   const [sevFilter, setSevFilter] = React.useState<"all" | "significant" | "moderate" | "stable">("all");
@@ -203,19 +204,13 @@ export default function MonitoringPage() {
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={topDriftFeature.bins} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                      <XAxis dataKey="label" tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
-                      <YAxis tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "var(--card)",
-                          borderColor: "var(--border)",
-                          fontSize: 11,
-                        }}
-                      />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#262d38" vertical={false} />
+                      <XAxis dataKey="label" tick={{ fill: "#94a0b2", fontSize: 10 }} />
+                      <YAxis tick={{ fill: "#94a0b2", fontSize: 10 }} />
+                      <Tooltip {...DARK_TOOLTIP_PROPS} />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Bar dataKey="reference_pct" name="Reference %" fill="#64748b" radius={[2, 2, 0, 0]} />
-                      <Bar dataKey="incoming_pct" name="Incoming %" fill="#9a6700" radius={[2, 2, 0, 0]} />
+                      <Bar dataKey="reference_pct" name="Reference %" fill="#64748b" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="incoming_pct" name="Incoming %" fill="#f59e0b" radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}

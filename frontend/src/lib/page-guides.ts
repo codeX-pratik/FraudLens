@@ -75,7 +75,7 @@ export const PAGE_GUIDES: Record<PageGuideKey, PageGuideConfig> = {
         meaning:
           "Streams and validates any CSV against the canonical 30 features (Time, V1–V28, Amount) plus binary Class (0/1). Quoted '\"0\"'/'\"1\"' strings are cast cleanly.",
         howToUse:
-          "Upload a labeled CSV to explore it here and optionally train on it in Model Laboratory (max 50 MB by default).",
+          "Upload a labeled CSV to explore it here and optionally train on it in Model Laboratory (max 10 MB on the cloud demo; 50 MB locally).",
       },
       {
         section: "Quality & Duplicate KPIs",
@@ -154,7 +154,7 @@ export const PAGE_GUIDES: Record<PageGuideKey, PageGuideConfig> = {
         meaning:
           "Accepts any CSV with Time, V1–V28, and Amount (Class is optional and ignored during scoring). Rejects malformed files with exact column errors.",
         howToUse:
-          "Upload a batch file to get bulk predictions and a downloadable CSV with appended probability/score, label, and risk tier.",
+          "Click 'Sample CSV (60 rows)' if you don't have a file handy, then upload it to get bulk predictions, drift stats, and a downloadable CSV (max 10 MB on the cloud demo).",
       },
       {
         section: "Batch Summary KPIs",
